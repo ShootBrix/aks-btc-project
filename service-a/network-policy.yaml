@@ -1,0 +1,20 @@
+# Dmitri Gordienko 04/02/2026
+
+# This file defines a Kubernetes NetworkPolicy that restricts ingress traffic to Service B, allowing it from any namespace except for Service A.
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: protect-service-b
+spec:
+  podSelector:
+    matchLabels:
+      app: service-b
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector: {}
+      podSelector:
+        matchExpressions:
+        - {key: app, operator: NotIn, values: [service-a]}
